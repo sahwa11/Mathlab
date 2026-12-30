@@ -1,0 +1,112 @@
+\<!DOCTYPE html>
+
+\<html lang="id"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>MathLab - Belajar Matematika\</title>     \<link rel="stylesheet" href="style.css"> \</head> \<body>
+
+\<header class="navbar">     \<div class="logo">🌷 MathLab\</div>     \<nav>         \<a href="#beranda">Beranda\</a>         \<a href="#materi">Materi\</a>         \<a href="#kuis">Kuis\</a>     \</nav> \</header>
+
+\<section class="hero" id="beranda">     \<div class="hero-text">         \<span class="label">✨ Belajar Matematika Jadi Seru!\</span>         \<h1>Welcome to \<span>MathLab!\</span>\</h1>         \<p>Belajar matematika dengan cara yang menyenangkan, interaktif, dan mudah dipahami.\</p>         \<a href="#materi" class="button">Mulai Belajar 💗\</a>     \</div>     \<div class="hero-icon">🧮\</div> \</section>
+
+\<section class="section" id="materi">
+&#x20;   \<h2>Yuk, Belajar Matematika! 📚\</h2>
+&#x20;   \<p class="subtitle">Pilih materi yang ingin kamu pelajari.\</p>
+
+```
+<div class="cards">
+    <a href="#pecahan" class="card pink">
+        <span>🍰</span>
+        <h3>Pecahan</h3>
+        <p>Belajar konsep pecahan secara visual.</p>
+    </a>
+
+    <a href="#perbandingan" class="card purple">
+        <span>⚖️</span>
+        <h3>Perbandingan</h3>
+        <p>Memahami perbandingan dua bilangan.</p>
+    </a>
+
+    <a href="#rasional" class="card yellow">
+        <span>🔢</span>
+        <h3>Bilangan Rasional</h3>
+        <p>Belajar menghitung bilangan rasional.</p>
+    </a>
+</div>
+```
+
+\</section>
+
+\<section class="section" id="pecahan">
+&#x20;   \<h2>🍰 Simulasi Pecahan\</h2>
+&#x20;   \<p class="subtitle">Geser tombol untuk mengubah nilai pecahan.\</p>
+
+```
+<div class="lab-box">
+    <h3 id="fractionDisplay">1/10</h3>
+    <div class="fraction-bar">
+        <div id="fractionFill"></div>
+    </div>
+
+    <input type="range" id="fractionSlider" min="1" max="10" value="1">
+    <p id="fractionInfo">Bagian yang dipilih: 1 dari 10</p>
+</div>
+```
+
+\</section>
+
+\<section class="section" id="perbandingan">     \<h2>⚖️ Simulasi Perbandingan\</h2>     \<p class="subtitle">Geser untuk melihat perubahan perbandingan.\</p>
+
+```
+<div class="lab-box">
+    <div class="ratio-display" id="ratioDisplay">2 : 3</div>
+    <input type="range" id="ratioSlider" min="1" max="10" value="2">
+    <p id="ratioInfo">Perbandingan adalah 2 : 3</p>
+</div>
+```
+
+\</section>
+
+\<section class="section" id="rasional">     \<h2>🔢 Kalkulator Bilangan Rasional\</h2>     \<p class="subtitle">Masukkan dua bilangan dan pilih operasi hitung.\</p>
+
+```
+<div class="lab-box calculator">
+    <input type="number" id="numberA" placeholder="Bilangan pertama">
+
+    <select id="operator">
+        <option value="+">Penjumlahan (+)</option>
+        <option value="-">Pengurangan (-)</option>
+        <option value="*">Perkalian (×)</option>
+        <option value="/">Pembagian (÷)</option>
+    </select>
+
+    <input type="number" id="numberB" placeholder="Bilangan kedua">
+
+    <button class="button" id="calculateButton">Hitung ✨</button>
+
+    <h3 id="calculationResult">Hasil akan muncul di sini</h3>
+</div>
+```
+
+\</section>
+
+\<section class="section" id="kuis">     \<h2>🎯 Kuis Matematika\</h2>     \<p class="subtitle">Uji pemahamanmu dengan menjawab pertanyaan berikut.\</p>
+
+```
+<div class="lab-box">
+    <h3 id="question">Pertanyaan akan muncul di sini.</h3>
+
+    <div id="answerOptions" class="answers"></div>
+
+    <p id="quizFeedback"></p>
+    <p class="score" id="score">Skor: 0</p>
+
+    <button class="button" id="nextButton" disabled>Soal Berikutnya ➜</button>
+</div>
+```
+
+\</section>
+
+\<footer>     \<p>🌷 MathLab | Belajar Matematika dengan Menyenangkan 🌷\</p> \</footer>
+
+\<script src="script.js">\</script>
+
+\</body>
+\</html>
