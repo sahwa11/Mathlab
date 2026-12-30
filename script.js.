@@ -1,0 +1,190 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+    // SIMULASI PECAHAN
+    const fractionSlider = document.getElementById("fractionSlider");
+    const fractionDisplay = document.getElementById("fractionDisplay");
+    const fractionFill = document.getElementById("fractionFill");
+    const fractionInfo = document.getElementById("fractionInfo");
+
+    function updateFraction() {
+        const value = Number(fractionSlider.value);
+        fractionDisplay.textContent = value + "/10";
+        fractionFill.style.width = (value * 10) + "%";
+        fractionInfo.textContent = "Bagian yang dipilih: " + value + " dari 10";
+    }
+
+    fractionSlider.addEventListener("input", updateFraction);
+    updateFraction();
+
+    // SIMULASI PERBANDINGAN
+    const ratioSlider = document.getElementById("ratioSlider");
+    const ratioDisplay = document.getElementById("ratioDisplay");
+    const ratioInfo = document.getElementById("ratioInfo");
+
+    function updateRatio() {
+        const value = Number(ratioSlider.value);
+        const secondValue = 12 - value;
+
+        ratioDisplay.textContent = value + " : " + secondValue;
+        ratioInfo.textContent = "Perbandingan adalah " + value + " : " + secondValue;
+    }
+
+    ratioSlider.addEventListener("input", updateRatio);
+    updateRatio();
+
+    // KALKULATOR
+    const numberA = document.getElementById("numberA");
+    const numberB = document.getElementById("numberB");
+    const operator = document.getElementById("operator");
+    const calculateButton = document.getElementById("calculateButton");
+    const calculationResult = document.getElementById("calculationResult");
+
+    function calculate() {
+        const a = Number(numberA.value);
+        const b = Number(numberB.value);
+        const operation = operator.value;
+
+        if (numberA.value === "" || numberB.value === "") {
+            calculationResult.textContent = "Masukkan kedua bilangan terlebih dahulu!";
+            return;
+        }
+
+        let result;
+
+        if (operation === "+") {
+            result = a + b;
+        } else if (operation === "-") {
+            result = a - b;
+        } else if (operation === "*") {
+            result = a * b;
+        } else if (operation === "/") {
+            if (b === 0) {
+                calculationResult.textContent = "Tidak bisa membagi dengan nol!";
+                return;
+            }
+            result = a / b;
+        }
+
+        calculationResult.textContent = "Hasil: " + result;
+    }
+
+    calculateButton.addEventListener("click", calculate);
+
+    // KUIS
+    const questions = [
+        {
+            question: "Berapakah hasil dari 1/2 + 1/2?",
+            answers: ["1", "2", "1/4", "3/2"],
+            correct: 0
+        },
+        {
+            question: "Berapakah hasil dari 5 × 4?",
+            answers: ["10", "15", "20", "25"],
+            correct: 2
+        },
+        {
+            question: "Bentuk desimal dari 1/2 adalah ...",
+            answers: ["0,2", "0,5", "0,7", "1,5"],
+            correct: 1
+        },
+        {
+            question: "Berapakah hasil dari 12 : 3?",
+            answers: ["2", "3", "4", "6"],
+            correct: 2
+        },
+        {
+            question: "Manakah yang merupakan bilangan rasional?",
+            answers: ["√2", "π", "3/4", "√5"],
+            correct: 2
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionElement = document.getElementById("question");
+    const answerOptions = document.getElementById("answerOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const scoreElement = document.getElementById("score");
+    const nextButton = document.getElementById("nextButton");
+
+    function showQuestion() {
+        answered = false;
+        const current = questions[currentQuestion];
+
+        questionElement.textContent = current.question;
+        answerOptions.innerHTML = "";
+        quizFeedback.textContent = "";
+        nextButton.disabled = true;
+
+        current.answers.forEach(function (answer, index) {
+            const button = document.createElement("button");
+            button.textContent = answer;
+            button.className = "answer-btn";
+
+            button.addEventListener("click", function () {
+                checkAnswer(index);
+            });
+
+            answerOptions.appendChild(button);
+        });
+
+        scoreElement.textContent = "Skor: " + score;
+    }
+
+    function checkAnswer(answer) {
+        if (answered) return;
+
+        answered = true;
+        const current = questions[currentQuestion];
+        const buttons = answerOptions.querySelectorAll("button");
+
+        if (answer === current.correct) {
+            score += 20;
+            quizFeedback.textContent = "Benar sekali! Hebat! 🎉";
+        } else {
+            quizFeedback.textContent = "Belum tepat. Jawaban yang benar: " + current.answers[current.correct];
+        }
+
+        buttons.forEach(function (button) {
+            button.disabled = true;
+        });
+
+        scoreElement.textContent = "Skor: " + score;
+        nextButton.disabled = false;
+
+        if (currentQuestion === questions.length - 1) {
+            nextButton.textContent = "Lihat Hasil 🌸";
+        }
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            nextButton.textContent = "Soal Berikutnya ➜";
+            showQuestion();
+        } else {
+            questionElement.textContent = "Kuis Selesai! 🎉";
+            answerOptions.innerHTML = "";
+            quizFeedback.textContent = "Selamat! Kamu sudah menyelesaikan semua soal.";
+            scoreElement.textContent = "Skor Akhir: " + score + " dari 100";
+            nextButton.textContent = "Ulangi Kuis 🔄";
+            nextButton.onclick = restartQuiz;
+        }
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        nextButton.onclick = null;
+        nextButton.textContent = "Soal Berikutnya ➜";
+        showQuestion();
+    }
+
+    nextButton.addEventListener("click", nextQuestion);
+
+    showQuestion();
+
+});
